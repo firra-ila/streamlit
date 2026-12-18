@@ -1,0 +1,3 @@
+__pycache__/
+data/wisata_rekomendasi.db
+.streamlit/secrets.toml
