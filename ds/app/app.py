@@ -493,7 +493,7 @@ def admin_tab():
     w4 = c[3].number_input("w₄ lokasi", 0.0, 1.0, float(w[3]), 0.05, format="%.2f")
     total = w1 + w2 + w3 + w4
     ok_sum = abs(total - 1.0) < 1e-6
-    (st.success if ok_sum else st.error)(f"Total bobot: {total:.2f} (wajib = 1,00)")
+    (st.success if ok_sum else st.error)(f"Total bobot: {total:.2f} (wajib = 1,00)".replace(".", ",", 1))
 
     if st.button("Simpan konfigurasi", type="primary", disabled=not ok_sum):
         weights = tuple(round(x, 3) for x in (w1, w2, w3, w4))
