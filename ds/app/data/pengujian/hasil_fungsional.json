@@ -1,0 +1,222 @@
+[
+ {
+  "id": "UF-01",
+  "fitur": "Beranda",
+  "skenario": "Membuka aplikasi pertama kali",
+  "langkah": "Jalankan aplikasi, buka tab Mode Pengguna Baru",
+  "harapan": "Beranda tampil dengan jumlah destinasi, provinsi, kategori, dan model aktif; database 12 tabel terbentuk",
+  "hasil": "Metrik ['956', '37', '22'], model aktif IndoBERT, 12 tabel, 956 baris destinasi",
+  "status": "Berhasil",
+  "durasi_s": 1.31
+ },
+ {
+  "id": "UF-02",
+  "fitur": "Langkah 1 – Minat",
+  "skenario": "Lanjut tanpa memilih kategori",
+  "langkah": "Klik Mulai, lalu klik Lanjut ke Langkah 2 tanpa memilih kategori",
+  "harapan": "Muncul pesan galat dan pengguna tetap di Langkah 1",
+  "hasil": "Pesan: \"Pilih antara 1 sampai 5 kategori terlebih dahulu.\"; langkah = 1",
+  "status": "Berhasil",
+  "durasi_s": 0.32
+ },
+ {
+  "id": "UF-03",
+  "fitur": "Langkah 1 – Minat",
+  "skenario": "Memilih lebih dari 5 kategori",
+  "langkah": "Pilih 6 kategori, klik Lanjut",
+  "harapan": "Muncul pesan galat dan pengguna tetap di Langkah 1",
+  "hasil": "Pesan: \"Pilih antara 1 sampai 5 kategori terlebih dahulu.\"; langkah = 1",
+  "status": "Berhasil",
+  "durasi_s": 0.32
+ },
+ {
+  "id": "UF-04",
+  "fitur": "Langkah 1 – Minat",
+  "skenario": "Memilih 2 kategori valid",
+  "langkah": "Pilih Pantai dan Wisata Religi, klik Lanjut",
+  "harapan": "Pindah ke Langkah 2; kategori tersimpan di sesi",
+  "hasil": "Langkah = 2; minat = ['pantai', 'wisata religi']",
+  "status": "Berhasil",
+  "durasi_s": 0.32
+ },
+ {
+  "id": "UF-05",
+  "fitur": "Langkah 2 – Wilayah",
+  "skenario": "Pilihan kota mengikuti provinsi",
+  "langkah": "Ganti provinsi dari Bali ke DI Yogyakarta",
+  "harapan": "Daftar kota berubah menjadi kota/kabupaten di provinsi yang dipilih",
+  "hasil": "Bali: 8 kota (mis. Denpasar); DIY: 9 kota (mis. Sleman), Denpasar tidak muncul",
+  "status": "Berhasil",
+  "durasi_s": 0.38
+ },
+ {
+  "id": "UF-06",
+  "fitur": "Langkah 3 – Kartu elisitasi",
+  "skenario": "Kartu dibuat sesuai konfigurasi (k = 5, strategi diverse)",
+  "langkah": "Isi Langkah 1–2 (Bali), klik Lanjut ke kartu destinasi",
+  "harapan": "5 kartu tampil, semuanya dari provinsi tujuan, kategori beragam dan kategori minat muncul lebih dulu",
+  "hasil": "5 kartu, provinsi {'Bali'}, 5 kategori: Pantai Balangan, Pura Tirta Empul, Denpasar Mall, Museum Puri Lukisan, Goa Lawah",
+  "status": "Berhasil",
+  "durasi_s": 0.52
+ },
+ {
+  "id": "UF-07",
+  "fitur": "Hasil rekomendasi",
+  "skenario": "Menampilkan Top-N dengan skor dan alasan",
+  "langkah": "Tandai 2 kartu Suka, klik Tampilkan rekomendasi Top-N",
+  "harapan": "5 rekomendasi dari provinsi tujuan, terurut skor, tidak mengulang kartu yang sudah tampil, masing-masing punya alasan dan peta",
+  "hasil": "Top-5: Pura Taman Ayun, Puri Saren Agung, Pantai Canggu, Pantai Seseh, Pantai Seminyak; skor [0.863, 0.862, 0.856, 0.855, 0.833]; tidak ada kartu yang diulang; peta tampil",
+  "status": "Berhasil",
+  "durasi_s": 0.61
+ },
+ {
+  "id": "UF-08",
+  "fitur": "Hasil rekomendasi",
+  "skenario": "Prioritas kota tujuan",
+  "langkah": "Pilih Bali → Denpasar, lalu tampilkan rekomendasi",
+  "harapan": "Rekomendasi berada di Denpasar; bila kota kekurangan destinasi, sisanya diberi keterangan \"di luar kota\"",
+  "hasil": "Denpasar: 5/5 di Denpasar. Tabanan: 4/5 di Tabanan, sisanya ditandai di luar kota + keterangan \"Tabanan hanya punya 4 destinasi di dataset. Peringkat 1–4 be…\"",
+  "status": "Berhasil",
+  "durasi_s": 1.2
+ },
+ {
+  "id": "UF-09",
+  "fitur": "Hasil rekomendasi",
+  "skenario": "Kesesuaian anggaran",
+  "langkah": "Pilih anggaran Hemat (tier 1), tampilkan rekomendasi",
+  "harapan": "Destinasi tier 1 mendapat s_harga = 1; destinasi di atas anggaran mendapat skor harga lebih rendah",
+  "hasil": "Tier hasil: [1, 1, 1, 1, 1]; s_harga: [1.0, 1.0, 1.0, 1.0, 1.0]",
+  "status": "Berhasil",
+  "durasi_s": 0.59
+ },
+ {
+  "id": "UF-10",
+  "fitur": "Hasil rekomendasi",
+  "skenario": "Keberagaman (maks. 3 per kategori)",
+  "langkah": "Tampilkan rekomendasi dengan minat 1 kategori (Pantai) di Jawa Timur",
+  "harapan": "Tidak ada kategori yang muncul lebih dari 3 kali di Top-5",
+  "hasil": "Sebaran kategori: {'pantai': 3, 'candi': 1, 'gunung': 1}",
+  "status": "Berhasil",
+  "durasi_s": 0.65
+ },
+ {
+  "id": "UF-11",
+  "fitur": "Detail destinasi",
+  "skenario": "Rincian biaya dan skor",
+  "langkah": "Klik Detail & penilaian pada peringkat #1",
+  "harapan": "Total biaya = tiket + penginapan + transport; skor total = Σ bobot × komponen",
+  "hasil": "Pura Taman Ayun: total biaya Rp545.000; skor dihitung ulang 0.8631 = skor sistem 0.8631; 4 bar komponen tampil",
+  "status": "Berhasil",
+  "durasi_s": 0.75
+ },
+ {
+  "id": "UF-12",
+  "fitur": "Penilaian (feedback)",
+  "skenario": "Menyimpan rating 1–5",
+  "langkah": "Di halaman Detail pilih 4 bintang, klik Simpan penilaian",
+  "harapan": "Rating tersimpan di tabel feedback dan pesan terima kasih tampil",
+  "hasil": "Baris feedback 0 → 1; rating tersimpan = 4; pesan sukses tampil",
+  "status": "Berhasil",
+  "durasi_s": 0.69
+ },
+ {
+  "id": "UF-13",
+  "fitur": "Penilaian (feedback)",
+  "skenario": "Simpan tanpa memilih bintang",
+  "langkah": "Klik Simpan penilaian tanpa memilih bintang",
+  "harapan": "Muncul pesan galat dan tidak ada data yang tersimpan",
+  "hasil": "Pesan: \"Pilih jumlah bintang terlebih dahulu.\"; baris feedback tetap 1",
+  "status": "Berhasil",
+  "durasi_s": 0.7
+ },
+ {
+  "id": "UF-14",
+  "fitur": "Pencatatan sesi",
+  "skenario": "Sesi tersimpan ke basis data",
+  "langkah": "Selesaikan satu sesi (Langkah 1–3 + hasil)",
+  "harapan": "Tabel sesi_pengguna, sesi_kategori_minat, pilihan_kartu, profil_pengguna, dan hasil_rekomendasi terisi untuk sesi tersebut",
+  "hasil": "Sesi S-261218022825-4bf3: {'sesi_pengguna': 1, 'sesi_kategori_minat': 2, 'pilihan_kartu': 5, 'profil_pengguna': 1, 'hasil_rekomendasi': 5}",
+  "status": "Berhasil",
+  "durasi_s": 0.6
+ },
+ {
+  "id": "UF-15",
+  "fitur": "Luaran JSON",
+  "skenario": "Unduh hasil dalam format JSON",
+  "langkah": "Buka expander Luaran JSON di halaman hasil",
+  "harapan": "JSON memuat profil pengguna dan 5 hasil lengkap dengan komponen skor; tombol unduh tersedia",
+  "hasil": "2,604 karakter; kunci tiap hasil: ['alasan', 'biaya', 'destinasi', 'di_kota_tujuan', 'id_destinasi', 'jarak_km', 'kategori', 'komponen', 'kota', 'peringkat', 'provinsi', 'skor']",
+  "status": "Berhasil",
+  "durasi_s": 0.65
+ },
+ {
+  "id": "UF-16",
+  "fitur": "Navigasi",
+  "skenario": "Kembali ke langkah sebelumnya",
+  "langkah": "Dari Langkah 2 klik ← Langkah 1; dari hasil klik Ubah preferensi",
+  "harapan": "Pengguna kembali ke langkah yang dituju dan pilihan sebelumnya tetap tersimpan",
+  "hasil": "Kembali ke langkah 1, minat tetap ['pantai', 'wisata religi']; dari hasil kembali ke langkah 1",
+  "status": "Berhasil",
+  "durasi_s": 1.05
+ },
+ {
+  "id": "UF-17",
+  "fitur": "Panel Admin",
+  "skenario": "Validasi jumlah bobot",
+  "langkah": "Ubah w₁ menjadi 0,60 (total 1,10)",
+  "harapan": "Muncul peringatan total bobot dan tombol Simpan konfigurasi nonaktif",
+  "hasil": "Pesan: \"Total bobot: 1,10 (wajib = 1,00)\"; tombol nonaktif = True",
+  "status": "Berhasil",
+  "durasi_s": 0.3
+ },
+ {
+  "id": "UF-18",
+  "fitur": "Panel Admin",
+  "skenario": "Mengganti model aktif",
+  "langkah": "Pilih model TF-IDF, klik Simpan konfigurasi, lalu mulai sesi baru",
+  "harapan": "Konfigurasi baru tersimpan di tabel konfigurasi_model dan dipakai pada sesi pengguna berikutnya",
+  "hasil": "Konfigurasi aktif di DB: ('tfidf', 0.5, 0.2, 0.1, 0.2); sesi baru memakai model \"tfidf\"",
+  "status": "Berhasil",
+  "durasi_s": 1.32
+ },
+ {
+  "id": "UF-19",
+  "fitur": "Panel Admin",
+  "skenario": "Tanpa kartu elisitasi (k = 0)",
+  "langkah": "Set k = 0 di Panel Admin, lalu jalankan alur pengguna",
+  "harapan": "Langkah 3 dilewati; rekomendasi langsung dihasilkan dari kategori minat (cold start murni)",
+  "hasil": "Setelah Langkah 2 langsung ke langkah 4; 5 rekomendasi",
+  "status": "Berhasil",
+  "durasi_s": 1.23
+ },
+ {
+  "id": "UF-20",
+  "fitur": "Panel Admin",
+  "skenario": "Menjalankan evaluasi model",
+  "langkah": "Klik Evaluasi konfigurasi, lalu Bandingkan semua model & strategi",
+  "harapan": "Tabel metrik 1 baris dan tabel perbandingan 6 baris (2 model × 3 strategi) beserta hasil uji Wilcoxon tampil",
+  "hasil": "Evaluasi tunggal 1 baris; perbandingan 6 baris; \"Uji Wilcoxon NDCG@5 (IndoBERT vs TF-IDF, strategi diverse, n=30): stat = 1.0000, p-value = 0.6547\"",
+  "status": "Berhasil",
+  "durasi_s": 5.21
+ },
+ {
+  "id": "UF-21",
+  "fitur": "Panel Admin",
+  "skenario": "Log feedback & isi basis data",
+  "langkah": "Buka bagian Log feedback dan Isi basis data",
+  "harapan": "Jumlah penilaian, rata-rata rating, dan jumlah baris 12 tabel tampil",
+  "hasil": "Metrik tampil: ['956', '37', '22', '1', '4.00 / 5']; tabel isi basis data 12 baris",
+  "status": "Berhasil",
+  "durasi_s": 0.34
+ },
+ {
+  "id": "UF-22",
+  "fitur": "Ketahanan",
+  "skenario": "File embedding IndoBERT tidak ada",
+  "langkah": "Jalankan aplikasi tanpa indobert_embeddings.npy",
+  "harapan": "Aplikasi tetap berjalan dengan TF-IDF dan menampilkan pemberitahuan di Panel Admin",
+  "hasil": "Tanpa error; pilihan model: ['TF-IDF (baseline)']; pemberitahuan: \"IndoBERT belum aktif (berkas tidak ditemukan). Taruh `indobert_embeddi…\"",
+  "status": "Berhasil",
+  "durasi_s": 0.33
+ }
+]

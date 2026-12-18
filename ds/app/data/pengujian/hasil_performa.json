@@ -1,0 +1,551 @@
+{
+ "utama": [
+  {
+   "model": "tfidf",
+   "strategi": "acak",
+   "k": 5,
+   "n_persona": 30,
+   "Precision@5": 0.6467,
+   "Recall@5": 0.6512,
+   "NDCG@5": 0.956,
+   "Coverage": 0.1276,
+   "ILD_ruang_model": 0.6173,
+   "ILD_ruang_TFIDF": 0.6173,
+   "Kategori_unik": 3.2667
+  },
+  {
+   "model": "tfidf",
+   "strategi": "terpopuler",
+   "k": 5,
+   "n_persona": 30,
+   "Precision@5": 0.6667,
+   "Recall@5": 0.6363,
+   "NDCG@5": 0.9452,
+   "Coverage": 0.1182,
+   "ILD_ruang_model": 0.6286,
+   "ILD_ruang_TFIDF": 0.6286,
+   "Kategori_unik": 3.0667
+  },
+  {
+   "model": "tfidf",
+   "strategi": "diverse",
+   "k": 5,
+   "n_persona": 30,
+   "Precision@5": 0.7067,
+   "Recall@5": 0.7431,
+   "NDCG@5": 0.996,
+   "Coverage": 0.1172,
+   "ILD_ruang_model": 0.6112,
+   "ILD_ruang_TFIDF": 0.6112,
+   "Kategori_unik": 3.0333
+  },
+  {
+   "model": "indobert",
+   "strategi": "acak",
+   "k": 5,
+   "n_persona": 30,
+   "Precision@5": 0.6667,
+   "Recall@5": 0.66,
+   "NDCG@5": 0.969,
+   "Coverage": 0.1276,
+   "ILD_ruang_model": 0.27,
+   "ILD_ruang_TFIDF": 0.6947,
+   "Kategori_unik": 3.1333
+  },
+  {
+   "model": "indobert",
+   "strategi": "terpopuler",
+   "k": 5,
+   "n_persona": 30,
+   "Precision@5": 0.7133,
+   "Recall@5": 0.6751,
+   "NDCG@5": 0.9554,
+   "Coverage": 0.1192,
+   "ILD_ruang_model": 0.2604,
+   "ILD_ruang_TFIDF": 0.6826,
+   "Kategori_unik": 3.0
+  },
+  {
+   "model": "indobert",
+   "strategi": "diverse",
+   "k": 5,
+   "n_persona": 30,
+   "Precision@5": 0.7133,
+   "Recall@5": 0.7472,
+   "NDCG@5": 0.9968,
+   "Coverage": 0.1182,
+   "ILD_ruang_model": 0.2698,
+   "ILD_ruang_TFIDF": 0.7203,
+   "Kategori_unik": 3.1333
+  }
+ ],
+ "wilcoxon_30": {
+  "acak": {
+   "stat": 19.0,
+   "p": 0.3850334425833509,
+   "n_beda": 10
+  },
+  "terpopuler": {
+   "stat": 16.0,
+   "p": 0.24050966678488084,
+   "n_beda": 10
+  },
+  "diverse": {
+   "stat": 1.0,
+   "p": 0.6547208460185769,
+   "n_beda": 2
+  }
+ },
+ "persona100": [
+  {
+   "model": "tfidf",
+   "strategi": "diverse",
+   "k": 5,
+   "n_persona": 100,
+   "Precision@5": 0.726,
+   "Recall@5": 0.7157,
+   "NDCG@5": 0.9632,
+   "Coverage": 0.2646,
+   "ILD_ruang_model": 0.6053,
+   "ILD_ruang_TFIDF": 0.6053,
+   "Kategori_unik": 3.11
+  },
+  {
+   "model": "indobert",
+   "strategi": "diverse",
+   "k": 5,
+   "n_persona": 100,
+   "Precision@5": 0.754,
+   "Recall@5": 0.7364,
+   "NDCG@5": 0.9872,
+   "Coverage": 0.2584,
+   "ILD_ruang_model": 0.2602,
+   "ILD_ruang_TFIDF": 0.6805,
+   "Kategori_unik": 3.1
+  }
+ ],
+ "wilcoxon_100": {
+  "stat": 56.0,
+  "p": 0.00027330728966718973,
+  "n_beda": 30
+ },
+ "sens_k": [
+  {
+   "model": "tfidf",
+   "strategi": "diverse",
+   "k": 0,
+   "n_persona": 30,
+   "Precision@5": 0.8867,
+   "Recall@5": 0.6522,
+   "NDCG@5": 0.9761,
+   "Coverage": 0.1276,
+   "ILD_ruang_model": 0.6518,
+   "ILD_ruang_TFIDF": 0.6518,
+   "Kategori_unik": 2.1667
+  },
+  {
+   "model": "tfidf",
+   "strategi": "diverse",
+   "k": 3,
+   "n_persona": 30,
+   "Precision@5": 0.7067,
+   "Recall@5": 0.7431,
+   "NDCG@5": 0.9953,
+   "Coverage": 0.1203,
+   "ILD_ruang_model": 0.612,
+   "ILD_ruang_TFIDF": 0.612,
+   "Kategori_unik": 3.0667
+  },
+  {
+   "model": "tfidf",
+   "strategi": "diverse",
+   "k": 5,
+   "n_persona": 30,
+   "Precision@5": 0.7067,
+   "Recall@5": 0.7431,
+   "NDCG@5": 0.996,
+   "Coverage": 0.1172,
+   "ILD_ruang_model": 0.6112,
+   "ILD_ruang_TFIDF": 0.6112,
+   "Kategori_unik": 3.0333
+  },
+  {
+   "model": "tfidf",
+   "strategi": "diverse",
+   "k": 10,
+   "n_persona": 29,
+   "Precision@5": 0.6345,
+   "Recall@5": 0.7469,
+   "NDCG@5": 0.9797,
+   "Coverage": 0.1119,
+   "ILD_ruang_model": 0.6325,
+   "ILD_ruang_TFIDF": 0.6325,
+   "Kategori_unik": 3.069
+  },
+  {
+   "model": "indobert",
+   "strategi": "diverse",
+   "k": 0,
+   "n_persona": 30,
+   "Precision@5": 0.8867,
+   "Recall@5": 0.6532,
+   "NDCG@5": 0.981,
+   "Coverage": 0.1287,
+   "ILD_ruang_model": 0.2623,
+   "ILD_ruang_TFIDF": 0.646,
+   "Kategori_unik": 2.4
+  },
+  {
+   "model": "indobert",
+   "strategi": "diverse",
+   "k": 3,
+   "n_persona": 30,
+   "Precision@5": 0.7133,
+   "Recall@5": 0.7472,
+   "NDCG@5": 0.9968,
+   "Coverage": 0.1203,
+   "ILD_ruang_model": 0.2746,
+   "ILD_ruang_TFIDF": 0.7295,
+   "Kategori_unik": 3.2
+  },
+  {
+   "model": "indobert",
+   "strategi": "diverse",
+   "k": 5,
+   "n_persona": 30,
+   "Precision@5": 0.7133,
+   "Recall@5": 0.7472,
+   "NDCG@5": 0.9968,
+   "Coverage": 0.1182,
+   "ILD_ruang_model": 0.2698,
+   "ILD_ruang_TFIDF": 0.7203,
+   "Kategori_unik": 3.1333
+  },
+  {
+   "model": "indobert",
+   "strategi": "diverse",
+   "k": 10,
+   "n_persona": 29,
+   "Precision@5": 0.6621,
+   "Recall@5": 0.7724,
+   "NDCG@5": 0.9964,
+   "Coverage": 0.1077,
+   "ILD_ruang_model": 0.2607,
+   "ILD_ruang_TFIDF": 0.719,
+   "Kategori_unik": 3.0345
+  }
+ ],
+ "ablasi": [
+  {
+   "konfigurasi": "Default (0,5/0,2/0,1/0,2)",
+   "model": "tfidf",
+   "strategi": "diverse",
+   "k": 5,
+   "n_persona": 100,
+   "Precision@5": 0.726,
+   "Recall@5": 0.7157,
+   "NDCG@5": 0.9632,
+   "Coverage": 0.2646,
+   "ILD_ruang_model": 0.6053,
+   "ILD_ruang_TFIDF": 0.6053,
+   "Kategori_unik": 3.11
+  },
+  {
+   "konfigurasi": "Default (0,5/0,2/0,1/0,2)",
+   "model": "indobert",
+   "strategi": "diverse",
+   "k": 5,
+   "n_persona": 100,
+   "Precision@5": 0.754,
+   "Recall@5": 0.7364,
+   "NDCG@5": 0.9872,
+   "Coverage": 0.2584,
+   "ILD_ruang_model": 0.2602,
+   "ILD_ruang_TFIDF": 0.6805,
+   "Kategori_unik": 3.1
+  },
+  {
+   "konfigurasi": "Semantik saja (1/0/0/0)",
+   "model": "tfidf",
+   "strategi": "diverse",
+   "k": 5,
+   "n_persona": 100,
+   "Precision@5": 0.474,
+   "Recall@5": 0.4785,
+   "NDCG@5": 0.7485,
+   "Coverage": 0.2354,
+   "ILD_ruang_model": 0.5456,
+   "ILD_ruang_TFIDF": 0.5456,
+   "Kategori_unik": 3.62
+  },
+  {
+   "konfigurasi": "Semantik saja (1/0/0/0)",
+   "model": "indobert",
+   "strategi": "diverse",
+   "k": 5,
+   "n_persona": 100,
+   "Precision@5": 0.408,
+   "Recall@5": 0.4224,
+   "NDCG@5": 0.7196,
+   "Coverage": 0.2374,
+   "ILD_ruang_model": 0.2125,
+   "ILD_ruang_TFIDF": 0.674,
+   "Kategori_unik": 3.84
+  },
+  {
+   "konfigurasi": "Tanpa semantik (0/0,4/0,2/0,4)",
+   "model": "tfidf",
+   "strategi": "diverse",
+   "k": 5,
+   "n_persona": 100,
+   "Precision@5": 0.768,
+   "Recall@5": 0.7533,
+   "NDCG@5": 0.9958,
+   "Coverage": 0.249,
+   "ILD_ruang_model": 0.6837,
+   "ILD_ruang_TFIDF": 0.6837,
+   "Kategori_unik": 3.09
+  },
+  {
+   "konfigurasi": "Tanpa semantik (0/0,4/0,2/0,4)",
+   "model": "indobert",
+   "strategi": "diverse",
+   "k": 5,
+   "n_persona": 100,
+   "Precision@5": 0.768,
+   "Recall@5": 0.7533,
+   "NDCG@5": 0.9958,
+   "Coverage": 0.249,
+   "ILD_ruang_model": 0.2735,
+   "ILD_ruang_TFIDF": 0.6837,
+   "Kategori_unik": 3.09
+  },
+  {
+   "konfigurasi": "Tanpa lokasi (0,6/0,25/0,15/0)",
+   "model": "tfidf",
+   "strategi": "diverse",
+   "k": 5,
+   "n_persona": 100,
+   "Precision@5": 0.736,
+   "Recall@5": 0.729,
+   "NDCG@5": 0.9747,
+   "Coverage": 0.2657,
+   "ILD_ruang_model": 0.6054,
+   "ILD_ruang_TFIDF": 0.6054,
+   "Kategori_unik": 3.07
+  },
+  {
+   "konfigurasi": "Tanpa lokasi (0,6/0,25/0,15/0)",
+   "model": "indobert",
+   "strategi": "diverse",
+   "k": 5,
+   "n_persona": 100,
+   "Precision@5": 0.766,
+   "Recall@5": 0.7499,
+   "NDCG@5": 0.9982,
+   "Coverage": 0.272,
+   "ILD_ruang_model": 0.2528,
+   "ILD_ruang_TFIDF": 0.682,
+   "Kategori_unik": 2.99
+  }
+ ],
+ "wilcoxon_semantik_saja_100": {
+  "stat": 1188.5,
+  "p": 0.37309736870382015,
+  "n_beda": 73
+ },
+ "waktu_ms": {
+  "elisitasi_kartu": 16.117999659999924,
+  "rekomendasi_tfidf": 12.131653400000033,
+  "rekomendasi_indobert": 11.880363559999978,
+  "rekomendasi_jatim_indobert": 12.273262310000064,
+  "bangun_tfidf": 26.309910999998465,
+  "praproses_csv_mentah": 72.1101950000076,
+  "muat_indobert_npy": 2.3692970000013247,
+  "evaluasi_30_persona": 777.7336679999962
+ },
+ "wisatawan_A": {
+  "tfidf": [
+   {
+    "peringkat": 1,
+    "nama_wisata": "Pantai Sanur",
+    "kategori": "pantai",
+    "kota_kabupaten": "Denpasar",
+    "harga_tiket_wisata": 20000,
+    "s_semantik": 0.3152,
+    "s_kategori": 0.7143,
+    "s_harga": 1.0,
+    "s_lokasi": 0.8979,
+    "jarak_km": 5.386,
+    "skor_total": 0.58
+   },
+   {
+    "peringkat": 2,
+    "nama_wisata": "Pasar Kumbasari",
+    "kategori": "wisata kuliner",
+    "kota_kabupaten": "Denpasar",
+    "harga_tiket_wisata": 0,
+    "s_semantik": 0.1963,
+    "s_kategori": 0.0,
+    "s_harga": 1.0,
+    "s_lokasi": 0.9777,
+    "jarak_km": 1.1278,
+    "skor_total": 0.3937
+   },
+   {
+    "peringkat": 3,
+    "nama_wisata": "Pasar Badung",
+    "kategori": "wisata kuliner",
+    "kota_kabupaten": "Denpasar",
+    "harga_tiket_wisata": 0,
+    "s_semantik": 0.1797,
+    "s_kategori": 0.0,
+    "s_harga": 1.0,
+    "s_lokasi": 0.9785,
+    "jarak_km": 1.0881,
+    "skor_total": 0.3856
+   },
+   {
+    "peringkat": 4,
+    "nama_wisata": "Museum",
+    "kategori": "museum",
+    "kota_kabupaten": "Denpasar",
+    "harga_tiket_wisata": 20000,
+    "s_semantik": 0.1609,
+    "s_kategori": 0.0,
+    "s_harga": 1.0,
+    "s_lokasi": 0.9831,
+    "jarak_km": 0.8508,
+    "skor_total": 0.3771
+   },
+   {
+    "peringkat": 5,
+    "nama_wisata": "Denpasar Mall",
+    "kategori": "mall",
+    "kota_kabupaten": "Denpasar",
+    "harga_tiket_wisata": 0,
+    "s_semantik": 0.144,
+    "s_kategori": 0.0,
+    "s_harga": 1.0,
+    "s_lokasi": 0.9582,
+    "jarak_km": 2.1337,
+    "skor_total": 0.3636
+   }
+  ],
+  "indobert": [
+   {
+    "peringkat": 1,
+    "nama_wisata": "Pantai Sanur",
+    "kategori": "pantai",
+    "kota_kabupaten": "Denpasar",
+    "harga_tiket_wisata": 20000,
+    "s_semantik": 0.619,
+    "s_kategori": 0.7143,
+    "s_harga": 1.0,
+    "s_lokasi": 0.8979,
+    "jarak_km": 5.386,
+    "skor_total": 0.732
+   },
+   {
+    "peringkat": 2,
+    "nama_wisata": "Pasar Badung",
+    "kategori": "wisata kuliner",
+    "kota_kabupaten": "Denpasar",
+    "harga_tiket_wisata": 0,
+    "s_semantik": 0.7293,
+    "s_kategori": 0.0,
+    "s_harga": 1.0,
+    "s_lokasi": 0.9785,
+    "jarak_km": 1.0881,
+    "skor_total": 0.6604
+   },
+   {
+    "peringkat": 3,
+    "nama_wisata": "Museum",
+    "kategori": "museum",
+    "kota_kabupaten": "Denpasar",
+    "harga_tiket_wisata": 20000,
+    "s_semantik": 0.7044,
+    "s_kategori": 0.0,
+    "s_harga": 1.0,
+    "s_lokasi": 0.9831,
+    "jarak_km": 0.8508,
+    "skor_total": 0.6488
+   },
+   {
+    "peringkat": 4,
+    "nama_wisata": "Taman Jepun",
+    "kategori": "taman",
+    "kota_kabupaten": "Denpasar",
+    "harga_tiket_wisata": 10000,
+    "s_semantik": 0.7201,
+    "s_kategori": 0.0,
+    "s_harga": 1.0,
+    "s_lokasi": 0.936,
+    "jarak_km": 3.3094,
+    "skor_total": 0.6472
+   },
+   {
+    "peringkat": 5,
+    "nama_wisata": "Denpasar Mall",
+    "kategori": "mall",
+    "kota_kabupaten": "Denpasar",
+    "harga_tiket_wisata": 0,
+    "s_semantik": 0.687,
+    "s_kategori": 0.0,
+    "s_harga": 1.0,
+    "s_lokasi": 0.9582,
+    "jarak_km": 2.1337,
+    "skor_total": 0.6352
+   }
+  ]
+ },
+ "dataset": {
+  "n": 956,
+  "provinsi": 37,
+  "kota": 253,
+  "kategori": 22,
+  "status_deskripsi": {
+   "valid": 589,
+   "tidak_relevan": 364,
+   "kosong": 3
+  },
+  "tier": {
+   "1": 689,
+   "2": 213,
+   "3": 54
+  },
+  "kategori_top": {
+   "wisata alam": 177,
+   "pantai": 99,
+   "museum": 75,
+   "gunung": 73,
+   "mall": 69,
+   "wisata kuliner": 63,
+   "taman": 62,
+   "alun-alun": 51
+  },
+  "provinsi_top": {
+   "Jawa Timur": 114,
+   "Jawa Barat": 105,
+   "Jawa Tengah": 94,
+   "Bali": 87,
+   "Daerah Istimewa Yogyakarta": 76,
+   "DKI Jakarta": 69,
+   "Nusa Tenggara Barat": 45,
+   "Kalimantan Timur": 38
+  },
+  "tfidf_dim": 1483,
+  "indobert_dim": 768,
+  "cos_tfidf": {
+   "mean": 0.037864369757831626,
+   "p5": 0.0,
+   "p95": 0.20330591879029025
+  },
+  "cos_indobert": {
+   "mean": 0.5820910930633545,
+   "p5": 0.42113620042800903,
+   "p95": 0.7554606795310974
+  }
+ }
+}

@@ -68,3 +68,13 @@ Detail (estimasi biaya, rincian 4 komponen skor, rating bintang 1–5 ke tabel `
 (berlaku untuk semua pengguna dan disimpan ke `konfigurasi_model`); evaluasi 30 persona
 (Precision@5, Recall@5, NDCG@5, Coverage, ILD); perbandingan semua model × strategi + uji Wilcoxon;
 log feedback dan jumlah baris tiap tabel.
+
+## 5. Tab "Hasil Pengujian" (publik)
+
+Tab ini menampilkan hasil uji fungsional dan uji performa model dari folder `data/pengujian/`:
+`hasil_fungsional.json`, `hasil_performa.json`, dan grafik `g1_model.png`, `g2_ablasi.png`, `g3_k.png`.
+Tab ini tidak ikut terkunci kata sandi admin, jadi siapa pun yang membuka link aplikasi bisa melihatnya.
+
+Untuk memperbarui hasilnya: jalankan ulang skrip di `pengujian_project.zip` (`fungsional.py`, `perf.py`),
+salin JSON dan grafik barunya ke `data/pengujian/`, lalu push ke GitHub. Karena hasilnya di-cache,
+lakukan **Reboot app** di dashboard Streamlit bila angka lama masih tampil.

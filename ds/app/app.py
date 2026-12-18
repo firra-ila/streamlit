@@ -543,8 +543,125 @@ def admin_tab():
 
 
 # =============================================================================
-tab_user, tab_admin = st.tabs(["🗺️ Mode Pengguna Baru", "⚙️ Panel Admin / Peneliti"])
+# =============================================================================
+# TAMPILAN — HASIL PENGUJIAN (publik)
+# =============================================================================
+UJI_DIR = os.path.join(DATA_DIR, "pengujian")
+
+
+@st.cache_data
+def load_test_results():
+    f_path = os.path.join(UJI_DIR, "hasil_fungsional.json")
+    p_path = os.path.join(UJI_DIR, "hasil_performa.json")
+    fung = json.load(open(f_path, encoding="utf-8")) if os.path.exists(f_path) else None
+    perf = json.load(open(p_path, encoding="utf-8")) if os.path.exists(p_path) else None
+    return fung, perf
+
+
+def _fmt_table(rows, cols, rename=None, digits=3):
+    df = pd.DataFrame(rows)[cols]
+    if "model" in df:
+        df["model"] = df["model"].map(MODEL_LABELS).fillna(df["model"])
+    for c in df.columns:
+        if pd.api.types.is_float_dtype(df[c]):
+            df[c] = df[c].map(lambda v: f"{v:.{digits}f}".replace(".", ","))
+    return df.rename(columns=rename or {})
+
+
+def _img(name, caption):
+    path = os.path.join(UJI_DIR, name)
+    if os.path.exists(path):
+        st.image(path, caption=caption, width="stretch")
+
+
+def results_tab():
+    st.subheader("Hasil Pengujian Sistem")
+    fung, perf = load_test_results()
+    if fung is None and perf is None:
+        st.info("Hasil pengujian belum tersedia. Taruh `hasil_fungsional.json` dan `hasil_performa.json` di folder `data/pengujian/`.")
+        return
+    st.caption("Hasil pengujian fungsional (black-box) dan pengujian performa model "
+               "pada 956 destinasi. Detail metode ada di laporan project Kelompok 2.")
+
+    sub_f, sub_p = st.tabs(["Pengujian fungsional", "Performa model"])
+
+    with sub_f:
+        if fung is None:
+            st.info("Hasil pengujian fungsional belum tersedia.")
+        else:
+            df = pd.DataFrame(fung)
+            n_ok = int((df["status"] == "Berhasil").sum())
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Skenario diuji", len(df))
+            c2.metric("Berhasil", n_ok)
+            c3.metric("Tingkat keberhasilan", f"{n_ok / len(df) * 100:.0f}%")
+            st.caption("Metode black-box, dijalankan otomatis dengan Streamlit AppTest.")
+            fitur = ["Semua fitur"] + list(dict.fromkeys(df["fitur"]))
+            pilih = st.selectbox("Saring berdasarkan fitur", fitur)
+            if pilih != "Semua fitur":
+                df = df[df["fitur"] == pilih]
+            tabel = df[["id", "fitur", "skenario", "harapan", "hasil", "status"]].rename(columns={
+                "id": "ID", "fitur": "Fitur", "skenario": "Skenario", "harapan": "Hasil yang diharapkan",
+                "hasil": "Hasil pengujian", "status": "Status"}).set_index("ID")
+            st.table(tabel)
+            st.download_button("Unduh hasil fungsional (JSON)", json.dumps(fung, indent=1, ensure_ascii=False),
+                               file_name="hasil_fungsional.json", mime="application/json")
+
+    with sub_p:
+        if perf is None:
+            st.info("Hasil pengujian performa belum tersedia.")
+            return
+        p100 = {r["model"]: r for r in perf["persona100"]}
+        w100 = perf["wilcoxon_100"]
+        st.markdown("##### Ringkasan (100 persona, strategi diverse)")
+        c = st.columns(4)
+        for col, key in zip(c[:3], ["Precision@5", "Recall@5", "NDCG@5"]):
+            b, t = p100["indobert"][key], p100["tfidf"][key]
+            col.metric(f"{key} IndoBERT", f"{b:.3f}".replace(".", ","),
+                       delta=f"{b - t:+.3f} vs TF-IDF".replace(".", ","))
+        c[3].metric("Wilcoxon NDCG@5", f"p = {w100['p']:.4f}".replace(".", ","),
+                    delta="signifikan" if w100["p"] < 0.05 else "tidak signifikan",
+                    delta_color="normal" if w100["p"] < 0.05 else "off")
+        _img("g1_model.png", "Perbandingan metrik TF-IDF dan IndoBERT pada 100 persona")
+
+        st.markdown("##### Perbandingan model × strategi elisitasi (30 persona)")
+        st.dataframe(_fmt_table(perf["utama"], ["model", "strategi", "Precision@5", "Recall@5", "NDCG@5", "Coverage", "ILD_ruang_TFIDF"],
+                                {"model": "Model", "strategi": "Strategi", "ILD_ruang_TFIDF": "ILD (ruang TF-IDF)"}),
+                     hide_index=True, width="stretch")
+        wl = perf["wilcoxon_30"]
+        st.caption("Uji Wilcoxon NDCG@5 (30 persona): " + "; ".join(
+            f"{s}: p = {wl[s]['p']:.3f}".replace(".", ",") if wl[s]["p"] is not None else f"{s}: identik"
+            for s in ["acak", "terpopuler", "diverse"]) + " — tidak signifikan karena sebagian besar persona memperoleh NDCG yang sama.")
+
+        st.markdown("##### Uji ablasi bobot komponen skor (100 persona)")
+        _img("g2_ablasi.png", "NDCG@5 pada berbagai konfigurasi bobot")
+        st.dataframe(_fmt_table(perf["ablasi"], ["konfigurasi", "model", "Precision@5", "Recall@5", "NDCG@5", "Coverage"],
+                                {"konfigurasi": "Konfigurasi bobot", "model": "Model"}),
+                     hide_index=True, width="stretch")
+        st.info("Tanpa komponen semantik, NDCG@5 justru tertinggi karena ground truth persona sintetis disusun dari "
+                "kategori dan harga. Evaluasi sintetis belum mengukur manfaat semantik IndoBERT secara penuh, "
+                "sehingga diperlukan penilaian pengguna nyata.")
+
+        st.markdown("##### Pengaruh jumlah kartu elisitasi (30 persona)")
+        _img("g3_k.png", "Precision@5 dan Recall@5 untuk k = 0, 3, 5, 10")
+
+        st.markdown("##### Waktu komputasi")
+        wt = perf["waktu_ms"]
+        labels = {"praproses_csv_mentah": "Pra-pemrosesan CSV mentah (sekali saat start)", "bangun_tfidf": "Membangun TF-IDF (sekali saat start)",
+                  "muat_indobert_npy": "Memuat embedding IndoBERT (sekali saat start)", "elisitasi_kartu": "Memilih 5 kartu elisitasi",
+                  "rekomendasi_tfidf": "Rekomendasi Top-5 (TF-IDF)", "rekomendasi_indobert": "Rekomendasi Top-5 (IndoBERT)",
+                  "rekomendasi_jatim_indobert": "Rekomendasi Top-5, kandidat terbanyak (IndoBERT)", "evaluasi_30_persona": "Evaluasi 30 persona"}
+        st.dataframe(pd.DataFrame([{"Proses": labels.get(k, k), "Waktu (ms)": f"{v:.1f}".replace(".", ",")} for k, v in wt.items()]),
+                     hide_index=True, width="stretch")
+        st.download_button("Unduh hasil performa (JSON)", json.dumps(perf, indent=1, ensure_ascii=False),
+                           file_name="hasil_performa.json", mime="application/json")
+
+
+# =============================================================================
+tab_user, tab_uji, tab_admin = st.tabs(["🗺️ Mode Pengguna Baru", "📊 Hasil Pengujian", "⚙️ Panel Admin / Peneliti"])
 with tab_user:
     user_tab()
+with tab_uji:
+    results_tab()
 with tab_admin:
     admin_tab()
